@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Orbitron", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  background: #030306;
+  font-family: var(--font-space-grotesk);
+  overflow-x: hidden;
+}
+
+.hero-shell {
+  isolation: isolate;
+}
+
+.font-brand {
+  font-family: var(--font-orbitron);
+}
+
+.font-display {
+  font-family: var(--font-syne);
+  letter-spacing: 0;
+}
+
+.site-header {
+  position: fixed;
+  top: 1.35rem;
+  left: clamp(1.5rem, 3.8vw, 3.5rem);
+  right: clamp(1.5rem, 3.8vw, 3.5rem);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.desktop-nav {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.375rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  backdrop-filter: blur(16px);
+}
+
+.nav-pill {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  border-radius: 999px;
+  padding-inline: clamp(1rem, 2vw, 1.55rem);
+  color: white;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.nav-pill:hover,
+.nav-pill.is-active,
+.nav-pill[data-active="true"] {
+  background: rgba(255, 255, 255, 0.74);
+  color: white;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.22);
+}
+
+.nav-pill:focus-visible,
+.member-link:focus-visible,
+.mobile-menu-button:focus-visible,
+.mobile-nav-link:focus-visible {
+  outline: 2px solid rgba(244, 194, 255, 0.9);
+  outline-offset: 4px;
+}
+
+.member-link {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  padding: 0.25rem 0.375rem 0.25rem 1.65rem;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-decoration: none;
+  backdrop-filter: blur(16px);
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.member-link:hover {
+  background: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.member-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.mobile-menu-button {
+  display: none;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(16px);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  right: 0;
+  display: none;
+  width: min(100%, 21rem);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 9, 14, 0.9);
+  padding: 0.75rem;
+  backdrop-filter: blur(22px);
+}
+
+.mobile-menu[data-open="true"] {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mobile-nav-link {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.45rem;
+  padding-inline: 1rem;
+  color: white;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.mobile-nav-link::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.mobile-nav-link.is-active,
+.mobile-nav-link[data-active="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-nav-link.is-active::after,
+.mobile-nav-link[data-active="true"]::after {
+  background: rgb(238, 168, 255);
+  box-shadow: 0 0 18px rgba(238, 168, 255, 0.9);
+}
+
+.site-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 55% 27%, rgba(224, 78, 255, 0.32), transparent 20%),
+    linear-gradient(180deg, rgba(3, 3, 6, 0) 0%, rgba(3, 3, 6, 0.14) 38%, rgba(3, 3, 6, 0.82) 72%, #030306 100%),
+    url("/hero-figure.png");
+  background-position: center, center, center -560px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%, min(100vw, 1120px) auto;
+  opacity: 0.98;
+  filter: saturate(1.14) contrast(1.05);
+}
+
+.site-bg::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #030306 0%, rgba(3, 3, 6, 0.92) 12%, rgba(3, 3, 6, 0) 34%),
+    linear-gradient(270deg, #030306 0%, rgba(3, 3, 6, 0.82) 10%, rgba(3, 3, 6, 0) 30%);
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, transparent calc(26.5% - 1px), rgba(255, 255, 255, 0.22) 26.5%, transparent calc(26.5% + 1px)),
+    linear-gradient(90deg, transparent calc(76.5% - 1px), rgba(255, 255, 255, 0.22) 76.5%, transparent calc(76.5% + 1px));
+  mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+}
+
+.grid-lines.subtle {
+  opacity: 0.48;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.brand-word {
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+}
+
+.pulse-ring {
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, 0.24),
+    0 0 0 58px rgba(244, 114, 255, 0.2),
+    0 0 95px rgba(218, 71, 255, 0.78);
+}
+
+.feature-panel {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.mini-visual {
+  background-image:
+    linear-gradient(180deg, rgba(114, 34, 255, 0.04), rgba(3, 3, 6, 0.08)),
+    url("/card-model.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.social-link {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  color: white;
+}
+
+.scroll-explore {
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.scroll-explore svg {
+  animation: scroll-bounce 1.35s ease-in-out infinite;
+}
+
+.scroll-explore:hover {
+  color: rgb(244 194 255);
+  transform: translateY(3px);
+}
+
+.scroll-explore:focus-visible {
+  outline: 2px solid rgba(244, 194, 255, 0.9);
+  outline-offset: 8px;
+  border-radius: 999px;
+}
+
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.section-grid {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 78% 8%, rgba(199, 58, 255, 0.14), transparent 26%),
+    linear-gradient(180deg, #030306 0%, #07060b 52%, #030306 100%);
+}
+
+.section-kicker {
+  font-family: var(--font-orbitron);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(232, 184, 255, 0.72);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 56px minmax(160px, 0.65fr) minmax(220px, 1fr) 24px;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 132px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1.55rem 0;
+}
+
+.service-row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.services-visual,
+.talent-visual {
+  position: relative;
+  background-position: center;
+  background-size: cover;
+}
+
+.services-visual {
+  background-image:
+    linear-gradient(90deg, rgba(3, 3, 6, 0.92) 0%, rgba(3, 3, 6, 0.18) 46%, rgba(3, 3, 6, 0.88) 100%),
+    url("/services-runway.png");
+}
+
+.talent-visual {
+  background-image:
+    linear-gradient(180deg, rgba(3, 3, 6, 0) 42%, rgba(3, 3, 6, 0.88) 100%),
+    url("/talent-collective.png");
+  box-shadow: 0 36px 120px rgba(0, 0, 0, 0.44);
+}
+
+.metric {
+  min-height: 164px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1.4rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.metric span {
+  display: block;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.process-step {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1rem 1.25rem;
+}
+
+.join-panel {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 4rem);
+  background:
+    linear-gradient(90deg, rgba(3, 3, 6, 0.96) 0%, rgba(3, 3, 6, 0.66) 38%, rgba(3, 3, 6, 0.12) 74%),
+    radial-gradient(circle at 78% 52%, rgba(212, 74, 255, 0.34), transparent 26%),
+    url("/join-portal.png");
+  background-position: center;
+  background-size: cover;
+}
+
+@media (max-width: 1023px) {
+  .site-header {
+    top: 1rem;
+    left: 2.5rem;
+    right: 2.5rem;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .member-link {
+    margin-left: auto;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+  }
+
+  .site-bg {
+    background-size: 100% 100%, 100% 100%, 1180px auto;
+    background-position: center, center, center -460px;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, 0.16) 50%, transparent calc(50% + 1px));
+  }
+
+  .socials {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .site-header {
+    top: 0.75rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .member-link {
+    display: none;
+  }
+
+  .mobile-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .site-bg {
+    background-size: 100% 100%, 100% 100%, 920px auto;
+    background-position: center, center, center -290px;
+  }
+
+  .hero-shell {
+    min-height: 1520px;
+  }
+
+  .brand-word {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .process-step {
+    min-height: 150px;
+  }
+
+  .services-visual {
+    min-height: 320px;
+  }
+
+  .talent-visual {
+    min-height: 520px;
+  }
+
+  .join-panel {
+    min-height: 560px;
+    background:
+      linear-gradient(180deg, rgba(3, 3, 6, 0.96) 0%, rgba(3, 3, 6, 0.7) 42%, rgba(3, 3, 6, 0.18) 100%),
+      radial-gradient(circle at 58% 72%, rgba(212, 74, 255, 0.36), transparent 30%),
+      url("/join-portal.png");
+    background-position: center;
+    background-size: cover;
+  }
+}
